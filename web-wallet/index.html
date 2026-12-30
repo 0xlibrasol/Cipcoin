@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101712">
+    <title>Cipcoin Wallet</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Cipcoin Wallet beranda">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>CIPCOIN <span class="brand-light">WALLET</span></span>
+        </a>
+        <span class="local-pill"><span class="status-dot"></span> Node lokal</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">DOMPET DIGITAL ANDA</p>
+            <h1>Ringkasan wallet</h1>
+            <p class="intro-copy">Pantau jaringan dan kelola CIP Anda dengan aman.</p>
+          </div>
+          <button class="icon-button" id="refreshButton" type="button" aria-label="Muat ulang data">
+            <span aria-hidden="true">↻</span>
+          </button>
+        </section>
+
+        <div class="notice" id="connectionNotice" role="status" aria-live="polite">
+          Menghubungkan ke node Cipcoin...
+        </div>
+
+        <section class="dashboard-grid" aria-label="Ringkasan jaringan dan saldo">
+          <article class="card network-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">JARINGAN</p>
+                <h2 id="networkName">—</h2>
+              </div>
+              <span class="network-icon" aria-hidden="true">⌁</span>
+            </div>
+            <div class="metric-row">
+              <span>Tinggi blok</span>
+              <strong id="blockHeight">—</strong>
+            </div>
+            <div class="metric-row secondary-row">
+              <span>Header</span>
+              <strong id="blockHeaders">—</strong>
+            </div>
+            <div class="progress-label">
+              <span>Sinkronisasi</span>
+              <span id="syncPercent">—</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-label="Sinkronisasi blockchain"
+              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="syncProgress">
+              <span id="syncBar"></span>
+            </div>
+          </article>
+
+          <article class="card balance-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">SALDO WALLET</p>
+                <h2>Saldo CIP</h2>
+              </div>
+              <span class="balance-icon" aria-hidden="true">◈</span>
+            </div>
+            <div class="balance-line">
+              <div>
+                <span class="balance-label">Trusted <span class="hint">Siap kirim</span></span>
+                <strong id="trustedBalance">—</strong>
+              </div>
+              <span class="coin-unit">CIP</span>
+            </div>
+            <div class="balance-line immature-line">
+              <div>
+                <span class="balance-label">Immature <span class="hint">Menunggu konfirmasi</span></span>
+                <strong id="immatureBalance">—</strong>
+              </div>
+              <span class="coin-unit">CIP</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="card wallet-card" aria-labelledby="walletTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">PENERIMAAN</p>
+              <h2 id="walletTitle">Alamat Wallet Utama</h2>
+            </div>
+            <span class="address-badge">BECH32</span>
+          </div>
+          <label class="wallet-picker" id="walletPickerLabel" for="walletSelect" hidden>
+            Wallet aktif
+            <select id="walletSelect" aria-label="Pilih wallet"></select>
+          </label>
+          <div class="address-box">
+            <code id="walletAddress">Belum ada alamat cip1</code>
+            <button class="copy-button" id="copyAddressButton" type="button" disabled>
+              Salin
+            </button>
+          </div>
+          <div class="wallet-actions">
+            <p class="subtle-text" id="walletMessage">Alamat cip1 Anda akan tampil di sini.</p>
+            <button class="button button-outline" id="newAddressButton" type="button" disabled>
+              <span aria-hidden="true">＋</span> Buat alamat baru
+            </button>
+          </div>
+        </section>
+
+        <section class="card send-card" aria-labelledby="sendTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">TRANSFER</p>
+              <h2 id="sendTitle">Kirim CIP</h2>
+            </div>
+            <span class="send-icon" aria-hidden="true">↗</span>
+          </div>
+          <form id="sendForm">
+            <label for="destination">Alamat tujuan</label>
+            <input id="destination" name="address" type="text" autocomplete="off"
+              spellcheck="false" placeholder="cip1..." required>
+            <div class="amount-label">
+              <label for="amount">Jumlah</label>
+              <span>Saldo siap kirim: <strong id="availableBalance">— CIP</strong></span>
+            </div>
+            <div class="amount-input">
+              <input id="amount" name="amount" type="number" inputmode="decimal"
+                min="0.00000001" step="0.00000001" placeholder="0.00" required>
+              <span>CIP</span>
+            </div>
+            <p class="form-message" id="sendMessage" role="status" aria-live="polite"></p>
+            <button class="button button-primary" id="sendButton" type="submit" disabled>
+              Kirim CIP <span aria-hidden="true">→</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="card transactions-card" aria-labelledby="transactionsTitle">
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">AKTIVITAS</p>
+              <h2 id="transactionsTitle">10 Transaksi Terakhir</h2>
+            </div>
+            <span class="transactions-icon" aria-hidden="true">↕</span>
+          </div>
+          <ul class="transaction-list" id="transactionsList">
+            <li class="empty-state">Transaksi akan tampil di sini.</li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <span>Cipcoin Wallet</span>
+        <span>Terhubung langsung ke node lokal Anda</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -76,6 +76,21 @@ cipcoin-cli -datadir="$HOME/.cipcoin" stop
 RPC pada contoh di atas digunakan melalui CLI lokal. Jangan mengekspos port RPC
 ke jaringan publik atau membagikan kredensial maupun data wallet.
 
+## Web wallet lokal
+
+Web wallet responsif tersedia di folder `web-wallet/`. Jalankan dari root
+repositori dengan Python 3:
+
+```bash
+python3 web-wallet/server.py
+```
+
+Buka `http://127.0.0.1:5000` di browser. Aplikasi membaca kredensial dari
+`$HOME/.bitcoin/.cookie` dan menghubungi RPC node di `127.0.0.1:8332`.
+Cookie hanya dibaca oleh server lokal dan tidak dikirim ke browser. Server web
+hanya mendengarkan pada loopback; jangan mengubahnya agar dapat diakses dari
+jaringan publik. Node Cipcoin harus berjalan dengan wallet yang dimuat.
+
 ## Lisensi
 
 Cipcoin dirilis di bawah lisensi MIT. Lihat [COPYING](COPYING).
