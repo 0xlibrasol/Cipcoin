@@ -369,6 +369,7 @@ if(BUILD_CLI)
     bitcoin-cli-res.rc
     init/basic.cpp
   )
+  set_target_properties(bitcoin-cli PROPERTIES OUTPUT_NAME cipcoin-cli)
   add_windows_application_manifest(bitcoin-cli)
   target_link_libraries(bitcoin-cli
     core_interface
