@@ -22,6 +22,7 @@ Cipcoin adalah blockchain **Layer-1 berbasis Proof-of-Work (PoW)**. Repositori i
 | Awalan Bech32 | `cip1` |
 | HRP Bech32 | `cip` |
 | Seed node utama | `191.222.39.230:9333` |
+| Penjelajah blok publik | [Public Block Explorer](http://191.222.39.230:8080) |
 
 Cipcoin menggunakan target kesulitan PoW yang dapat menyesuaikan dan interval target dua minggu, dengan interval blok yang ditargetkan sekitar 60 detik.
 
@@ -150,6 +151,7 @@ Cipcoin is a **Layer-1 Proof-of-Work (PoW)** blockchain. This repository contain
 | Bech32 prefix | `cip1` |
 | Bech32 HRP | `cip` |
 | Main seed node | `191.222.39.230:9333` |
+| Public Block Explorer | [http://191.222.39.230:8080](http://191.222.39.230:8080) |
 
 Cipcoin uses adjustable PoW difficulty targets and a two-week target timespan, with an intended block interval of approximately 60 seconds.
 
