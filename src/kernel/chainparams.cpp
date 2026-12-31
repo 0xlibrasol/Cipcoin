@@ -175,7 +175,10 @@ public:
         bech32_hrp = "cip";
         silent_payments_hrp = "sp";
 
-        vFixedSeeds.clear();
+        vFixedSeeds = {
+            // 191.222.39.230:9333
+            0x01, 0x04, 0xbf, 0xde, 0x27, 0xe6, 0x24, 0x75,
+        };
 
         fDefaultConsistencyChecks = false;
         m_is_mockable_chain = false;
